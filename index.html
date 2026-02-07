@@ -83,6 +83,12 @@
             pointer-events: all;
         }
 
+        /* Allow scrolling on scene 3 */
+        #scene3.active {
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
         /* ============================================
            SCENE 1: SUPER CUTE CHIBI CHARACTERS
            ============================================ */
@@ -795,59 +801,146 @@
 
         /* Mobile Responsive for Success Page */
         @media (max-width: 768px) {
+            #scene3.active {
+                justify-content: flex-start;
+                padding-top: 20px;
+            }
+
+            .success-wrapper {
+                max-height: none;
+                overflow-y: visible;
+                padding: 10px;
+                width: 100%;
+            }
+
             .celebration-title {
-                font-size: 4rem;
+                font-size: 3.5rem;
+                margin-bottom: 20px;
             }
 
             .celebration-container {
-                padding: 35px 25px;
+                padding: 30px 20px;
                 border-width: 6px;
+                max-height: none;
+                overflow: visible;
             }
 
             .celebration-characters {
-                margin-bottom: 30px;
+                flex-direction: column;
+                margin-bottom: 25px;
+                gap: 20px;
+            }
+
+            .side-character {
+                display: flex;
+                gap: 15px;
+                align-items: center;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .side-character:first-child {
+                flex-direction: row;
+            }
+
+            .side-character:last-child {
+                flex-direction: row-reverse;
             }
 
             .celebrate-head {
                 width: 60px;
                 height: 60px;
+                margin: 0;
+            }
+
+            .celebrate-eyes {
+                top: 22px !important;
+                gap: 14px !important;
+            }
+
+            .celebrate-mouth {
+                top: 38px !important;
+                width: 24px !important;
             }
 
             .celebrate-body {
                 width: 55px;
                 height: 65px;
+                margin: 0;
+            }
+
+            .center-content {
+                width: 100%;
             }
 
             .photo-frame {
                 max-width: 100%;
-                height: 300px;
+                height: auto;
+                aspect-ratio: 1;
+                min-height: 280px;
+                max-height: 400px;
+            }
+
+            .photo-frame img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
             }
 
             .love-message {
-                font-size: 1.3rem;
+                font-size: 1.2rem;
+                line-height: 1.8;
+                padding: 0 10px;
             }
 
             .corner-heart {
-                font-size: 2rem;
+                font-size: 1.8rem;
             }
 
             .float-heart {
-                font-size: 1.5rem;
+                font-size: 1.3rem;
             }
         }
 
         @media (max-width: 480px) {
             .celebration-title {
-                font-size: 3rem;
+                font-size: 2.8rem;
+                margin-bottom: 15px;
             }
 
             .celebration-container {
-                padding: 25px 20px;
+                padding: 25px 15px;
+                border-width: 4px;
+            }
+
+            .celebration-characters {
+                gap: 15px;
+                margin-bottom: 20px;
             }
 
             .celebrate-head {
                 width: 50px;
                 height: 50px;
+            }
+
+            .celebrate-eyes {
+                top: 18px !important;
+                gap: 10px !important;
+            }
+
+            .celebrate-eye-happy {
+                width: 12px !important;
+            }
+
+            .celebrate-mouth {
+                top: 32px !important;
+                width: 20px !important;
+            }
+
+            .celebrate-blush {
+                width: 12px !important;
+                height: 10px !important;
+                top: 30px !important;
             }
 
             .celebrate-body {
@@ -856,11 +949,31 @@
             }
 
             .photo-frame {
-                height: 250px;
+                min-height: 250px;
+                max-height: 300px;
+                border-width: 6px;
             }
 
             .love-message {
-                font-size: 1.1rem;
+                font-size: 1.05rem;
+                line-height: 1.7;
+            }
+
+            .love-message br {
+                display: none;
+            }
+
+            .corner-heart {
+                font-size: 1.5rem;
+            }
+
+            .corner-heart.top-left { top: 10px; left: 10px; }
+            .corner-heart.top-right { top: 10px; right: 10px; }
+            .corner-heart.bottom-left { bottom: 10px; left: 10px; }
+            .corner-heart.bottom-right { bottom: 10px; right: 10px; }
+
+            .float-heart {
+                font-size: 1.2rem;
             }
         }
 
@@ -872,16 +985,19 @@
         }
 
         /* Scrollbar styling */
-        .letter-container::-webkit-scrollbar {
+        .letter-container::-webkit-scrollbar,
+        #scene3::-webkit-scrollbar {
             width: 10px;
         }
 
-        .letter-container::-webkit-scrollbar-track {
+        .letter-container::-webkit-scrollbar-track,
+        #scene3::-webkit-scrollbar-track {
             background: #ffe4b5;
             border-radius: 10px;
         }
 
-        .letter-container::-webkit-scrollbar-thumb {
+        .letter-container::-webkit-scrollbar-thumb,
+        #scene3::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, #ff6b9d, #c44569);
             border-radius: 10px;
         }
