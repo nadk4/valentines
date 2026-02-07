@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            animation: floatHeart 15s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(80px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .story-container {
+            width: 100%;
+            max-width: 100vw;
+            height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+            padding: 20px;
+        }
+
+        .scene.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ============================================
+           SCENE 1: SUPER CUTE CHIBI CHARACTERS
+           ============================================ */
+        
+        .characters-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .characters-container:hover {
+            transform: scale(1.05);
+        }
+
+        .character {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .character.boy {
+            animation: boyBounce 3s ease-in-out infinite;
+        }
+
+        .character.girl {
+            animation: girlBounce 3.2s ease-in-out infinite;
+        }
+
+        @keyframes boyBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes girlBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Simple cute circular head */
+        .chibi-head {
+            width: 100px;
+            height: 100px;
+            background: #ffd4a3;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 4px solid #fff;
+        }
+
+        /* Boy's simple hair */
+        .character.boy .chibi-hair {
+            position: absolute;
+            width: 108px;
+            height: 60px;
+            background: #3e2723;
+            border-radius: 50% 50% 0 0;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid #fff;
+            border-bottom: none;
+        }
+
+        /* Girl's hair with cute pigtails */
+        .character.girl .chibi-hair {
+            position: absolute;
+            width: 108px;
+            height: 65px;
+            background: #3e2723;
+            border-radius: 50% 50% 40% 40%;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid #fff;
+            border-bottom: none;
+        }
+
+        /* Cute pigtails */
+        .pigtail {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: #3e2723;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            top: 10px;
+        }
+
+        .pigtail.left {
+            left: -25px;
+        }
+
+        .pigtail.right {
+            right: -25px;
+        }
+
+        /* Big kawaii eyes */
+        .chibi-eyes {
+            position: absolute;
+            width: 100%;
+            top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .chibi-eye {
+            width: 18px;
+            height: 22px;
+            background: #000;
+            border-radius: 50% 50% 50% 50%;
+            position: relative;
+        }
+
+        .chibi-eye::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+        }
+
+        /* Cute blush */
+        .chibi-blush {
+            position: absolute;
+            width: 100%;
+            top: 50px;
+        }
+
+        .blush-mark {
+            position: absolute;
+            width: 20px;
+            height: 15px;
+            background: #ffb3ba;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        .blush-mark.left { left: 10px; }
+        .blush-mark.right { right: 10px; }
+
+        /* Sweet smile */
+        .chibi-smile {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            border: 3px solid #000;
+            border-top: none;
+            border-radius: 0 0 30px 30px;
+            top: 62px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Simple body */
+        .chibi-body {
+            width: 80px;
+            height: 90px;
+            border-radius: 40px;
+            position: relative;
+            margin-top: 5px;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .character.boy .chibi-body {
+            background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+        }
+
+        .character.girl .chibi-body {
+            background: linear-gradient(135deg, #f8bbd0 0%, #f48fb1 100%);
+        }
+
+        /* Cute little arms */
+        .chibi-arm {
+            position: absolute;
+            width: 25px;
+            height: 50px;
+            border-radius: 15px;
+            top: 15px;
+            background: #ffd4a3;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .chibi-arm.left {
+            left: -18px;
+            transform: rotate(-30deg);
+        }
+
+        .chibi-arm.right {
+            right: -18px;
+            transform: rotate(30deg);
+        }
+
+        .character.boy .chibi-arm.left {
+            animation: armWiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes armWiggle {
+            0%, 100% { transform: rotate(-30deg); }
+            50% { transform: rotate(-20deg); }
+        }
+
+        /* Cute little legs */
+        .chibi-legs {
+            display: flex;
+            gap: 15px;
+            margin-top: 3px;
+        }
+
+        .chibi-leg {
+            width: 22px;
+            height: 35px;
+            border-radius: 0 0 11px 11px;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .character.boy .chibi-leg {
+            background: #1976d2;
+        }
+
+        .character.girl .chibi-leg {
+            background: #ec407a;
+        }
+
+        /* Love envelope */
+        .love-envelope {
+            position: absolute;
+            width: 70px;
+            height: 50px;
+            background: #fff;
+            border-radius: 8px;
+            top: 25px;
+            right: -85px;
+            transform: rotate(-15deg);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+            border: 3px solid #ff6b9d;
+            animation: envelopeFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes envelopeFloat {
+            0%, 100% { transform: rotate(-15deg) translateY(0); }
+            50% { transform: rotate(-12deg) translateY(-8px); }
+        }
+
+        .love-envelope::before {
+            content: '💌';
+            position: absolute;
+            font-size: 2.5rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Click prompt */
+        .click-prompt {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ff6b9d, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            animation: promptBounce 2s ease-in-out infinite;
+            font-family: 'Pacifico', cursive;
+            text-align: center;
+        }
+
+        @keyframes promptBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ============================================
+           SCENE 2: LETTER
+           ============================================ */
+        
+        .letter-container {
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            background: #fff;
+            border-radius: 25px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: letterPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+            border: 5px solid #ffd700;
+        }
+
+        @keyframes letterPop {
+            0% { 
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            100% { 
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .letter-header {
+            text-align: center;
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #ff6b9d;
+            margin-bottom: 35px;
+        }
+
+        .letter-content {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #5d4037;
+            margin-bottom: 45px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+
+        /* Reasons grid */
+        .reasons-title {
+            font-size: 2.3rem;
+            color: #ff6b9d;
+            text-align: center;
+            margin-bottom: 35px;
+            font-weight: 700;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 45px;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ffd54f;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-8px) scale(1.03);
+        }
+
+        .reason-emoji {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .reason-title {
+            font-weight: 700;
+            color: #c44569;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .reason-desc {
+            font-size: 1rem;
+            color: #6d4c41;
+            line-height: 1.6;
+        }
+
+        /* Question box */
+        .question-box {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            padding: 45px 40px;
+            border-radius: 25px;
+            text-align: center;
+            color: white;
+            margin-top: 45px;
+            box-shadow: 0 20px 40px rgba(196, 69, 105, 0.3);
+        }
+
+        .question-main {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .question-sub {
+            font-size: 1.5rem;
+            line-height: 2;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .button-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+            min-height: 250px;
+            padding: 30px;
+            width: 100%;
+        }
+
+        .yes-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            padding: 25px 70px;
+            background: white;
+            color: #c44569;
+            border: 4px solid #ffd700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 100;
+            touch-action: manipulation;
+        }
+
+        .yes-btn:hover,
+        .yes-btn:active {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 18px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .maybe-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            padding: 18px 50px;
+            background: white;
+            color: #c44569;
+            border: 3px solid #ff6b9d;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: left 0.3s ease, top 0.3s ease;
+            position: absolute;
+            z-index: 1;
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* ============================================
+           SCENE 3: BEAUTIFUL SUCCESS WITH PHOTO
+           ============================================ */
+        
+        .success-wrapper {
+            text-align: center;
+            width: 95%;
+            max-width: 1100px;
+            animation: successSlide 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            padding: 20px;
+        }
+
+        @keyframes successSlide {
+            0% { 
+                transform: scale(0.5) translateY(100px);
+                opacity: 0;
+            }
+            100% { 
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Big celebration title */
+        .celebration-title {
+            font-size: 7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b9d, #ffd700, #ff6b9d);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            font-family: 'Pacifico', cursive;
+            animation: titleShimmer 3s ease-in-out infinite;
+            text-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Main celebration container */
+        .celebration-container {
+            background: white;
+            border: 8px solid #ffd700;
+            border-radius: 40px;
+            padding: 50px 40px;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.2),
+                inset 0 2px 20px rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative hearts in corners */
+        .corner-heart {
+            position: absolute;
+            font-size: 3rem;
+            animation: heartPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .corner-heart.top-left { top: 20px; left: 20px; }
+        .corner-heart.top-right { top: 20px; right: 20px; animation-delay: 0.5s; }
+        .corner-heart.bottom-left { bottom: 20px; left: 20px; animation-delay: 1s; }
+        .corner-heart.bottom-right { bottom: 20px; right: 20px; animation-delay: 1.5s; }
+
+        /* Cute characters celebrating on sides */
+        .celebration-characters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 30px;
+        }
+
+        .side-character {
+            flex-shrink: 0;
+            animation: characterJump 2s ease-in-out infinite;
+        }
+
+        .side-character:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes characterJump {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(-5deg); }
+            75% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* Chibi characters for celebration */
+        .celebrate-head {
+            width: 80px;
+            height: 80px;
+            background: #ffd4a3;
+            border-radius: 50%;
+            position: relative;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            margin: 0 auto 5px;
+        }
+
+        .celebrate-eyes {
+            position: absolute;
+            width: 100%;
+            top: 28px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .celebrate-eye-happy {
+            width: 16px;
+            height: 4px;
+            background: #000;
+            border-radius: 2px;
+            transform: rotate(-10deg);
+        }
+
+        .celebrate-eye-happy:nth-child(2) {
+            transform: rotate(10deg);
+        }
+
+        .celebrate-mouth {
+            position: absolute;
+            width: 28px;
+            height: 14px;
+            border: 3px solid #000;
+            border-top: none;
+            border-radius: 0 0 28px 28px;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .celebrate-blush {
+            position: absolute;
+            width: 16px;
+            height: 12px;
+            background: #ffb3ba;
+            border-radius: 50%;
+            opacity: 0.8;
+            top: 38px;
+        }
+
+        .celebrate-blush.left { left: 10px; }
+        .celebrate-blush.right { right: 10px; }
+
+        .celebrate-body {
+            width: 70px;
+            height: 80px;
+            border-radius: 35px;
+            margin: 0 auto;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .side-character:nth-child(1) .celebrate-body {
+            background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+        }
+
+        .side-character:nth-child(2) .celebrate-body {
+            background: linear-gradient(135deg, #f8bbd0 0%, #f48fb1 100%);
+        }
+
+        /* Center content area */
+        .center-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Photo frame */
+        .photo-frame {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            border: 8px solid #ffd700;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.15),
+                inset 0 0 20px rgba(255, 215, 0, 0.1);
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: #c44569;
+            padding: 40px;
+        }
+
+        .photo-placeholder-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .photo-placeholder-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        /* Love message */
+        .love-message {
+            font-size: 1.6rem;
+            line-height: 2;
+            color: #5d4037;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .love-message .highlight {
+            color: #ff6b9d;
+            font-weight: 700;
+        }
+
+        /* Floating celebration elements */
+        .float-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatRandom 4s ease-in-out infinite;
+        }
+
+        @keyframes floatRandom {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-15px) translateX(-10px) rotate(-10deg); }
+            75% { transform: translateY(-10px) translateX(10px) rotate(10deg); }
+        }
+
+        /* Mobile Responsive for Success Page */
+        @media (max-width: 768px) {
+            .celebration-title {
+                font-size: 4rem;
+            }
+
+            .celebration-container {
+                padding: 35px 25px;
+                border-width: 6px;
+            }
+
+            .celebration-characters {
+                margin-bottom: 30px;
+            }
+
+            .celebrate-head {
+                width: 60px;
+                height: 60px;
+            }
+
+            .celebrate-body {
+                width: 55px;
+                height: 65px;
+            }
+
+            .photo-frame {
+                max-width: 100%;
+                height: 300px;
+            }
+
+            .love-message {
+                font-size: 1.3rem;
+            }
+
+            .corner-heart {
+                font-size: 2rem;
+            }
+
+            .float-heart {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .celebration-title {
+                font-size: 3rem;
+            }
+
+            .celebration-container {
+                padding: 25px 20px;
+            }
+
+            .celebrate-head {
+                width: 50px;
+                height: 50px;
+            }
+
+            .celebrate-body {
+                width: 45px;
+                height: 55px;
+            }
+
+            .photo-frame {
+                height: 250px;
+            }
+
+            .love-message {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Scrollbar styling */
+        .letter-container::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .letter-container::-webkit-scrollbar-track {
+            background: #ffe4b5;
+            border-radius: 10px;
+        }
+
+        .letter-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff6b9d, #c44569);
+            border-radius: 10px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .characters-container {
+                gap: 40px;
+                transform: scale(0.9);
+            }
+
+            .letter-container {
+                padding: 35px 25px;
+                max-height: 85vh;
+            }
+
+            .letter-header {
+                font-size: 2.2rem;
+            }
+
+            .letter-content {
+                font-size: 1.1rem;
+            }
+
+            .reasons-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .yes-btn {
+                font-size: 1.8rem;
+                padding: 20px 55px;
+            }
+
+            .maybe-btn {
+                font-size: 1.3rem;
+                padding: 15px 40px;
+            }
+
+            .question-main {
+                font-size: 2.2rem;
+            }
+
+            .question-sub {
+                font-size: 1.2rem;
+            }
+
+            .click-prompt {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .characters-container {
+                transform: scale(0.75);
+                gap: 30px;
+            }
+
+            .letter-container {
+                padding: 30px 20px;
+            }
+
+            .letter-header {
+                font-size: 1.8rem;
+            }
+
+            .yes-btn {
+                font-size: 1.5rem;
+                padding: 18px 45px;
+            }
+
+            .maybe-btn {
+                font-size: 1.1rem;
+                padding: 12px 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="story-container">
+        <!-- Scene 1: Cute Characters -->
+        <div class="scene active" id="scene1">
+            <div class="characters-container" onclick="showLetter()">
+                <!-- Cute Boy -->
+                <div class="character boy">
+                    <div class="chibi-head">
+                        <div class="chibi-hair"></div>
+                        <div class="chibi-eyes">
+                            <div class="chibi-eye"></div>
+                            <div class="chibi-eye"></div>
+                        </div>
+                        <div class="chibi-blush">
+                            <div class="blush-mark left"></div>
+                            <div class="blush-mark right"></div>
+                        </div>
+                        <div class="chibi-smile"></div>
+                    </div>
+                    <div class="chibi-body">
+                        <div class="chibi-arm left"></div>
+                        <div class="chibi-arm right"></div>
+                        <div class="love-envelope"></div>
+                    </div>
+                    <div class="chibi-legs">
+                        <div class="chibi-leg"></div>
+                        <div class="chibi-leg"></div>
+                    </div>
+                </div>
+
+                <!-- Cute Girl -->
+                <div class="character girl">
+                    <div class="chibi-head">
+                        <div class="chibi-hair">
+                            <div class="pigtail left"></div>
+                            <div class="pigtail right"></div>
+                        </div>
+                        <div class="chibi-eyes">
+                            <div class="chibi-eye"></div>
+                            <div class="chibi-eye"></div>
+                        </div>
+                        <div class="chibi-blush">
+                            <div class="blush-mark left"></div>
+                            <div class="blush-mark right"></div>
+                        </div>
+                        <div class="chibi-smile"></div>
+                    </div>
+                    <div class="chibi-body">
+                        <div class="chibi-arm left"></div>
+                        <div class="chibi-arm right"></div>
+                    </div>
+                    <div class="chibi-legs">
+                        <div class="chibi-leg"></div>
+                        <div class="chibi-leg"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="click-prompt">✨ Click to Open! ✨</div>
+        </div>
+
+        <!-- Scene 2: Letter -->
+        <div class="scene" id="scene2">
+            <div class="letter-container">
+                <div class="letter-header">Dear Sonam 💕</div>
+                
+                <div class="letter-content">
+                    <p>From the moment we met, I knew my life would never be the same. Every moment with you feels like pure magic! ✨</p>
+                    
+                    <p>We've shared so many beautiful memories together - exploring new places, laughing until our stomachs hurt, and creating a story that's uniquely ours. 🌟</p>
+                    
+                    <p>Through every up and down, you've shown me what it means to be strong, to be kind, and to love with your whole heart. You inspire me every single day! 💖</p>
+                </div>
+
+                <div class="reasons-title">Why You're So Special ✨</div>
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <div class="reason-emoji">😊</div>
+                        <div class="reason-title">Your Beautiful Soul</div>
+                        <div class="reason-desc">Your kindness lights up every room</div>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-emoji">💪</div>
+                        <div class="reason-title">Your Strength</div>
+                        <div class="reason-desc">You've been through so much yet smile with courage</div>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-emoji">🎵</div>
+                        <div class="reason-title">Your Laugh</div>
+                        <div class="reason-desc">My favorite sound in the world!</div>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-emoji">🍜</div>
+                        <div class="reason-title">Love for Puttu</div>
+                        <div class="reason-desc">Everything about you is adorable</div>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-emoji">🐢</div>
+                        <div class="reason-title">Your Dreams</div>
+                        <div class="reason-desc">Even wanting a pet tortoise makes me smile!</div>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-emoji">✨</div>
+                        <div class="reason-title">Simply You</div>
+                        <div class="reason-desc">Every little thing that makes you YOU</div>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <div class="question-main">Will You Be My Valentine? 💝</div>
+                    <div class="question-sub">
+                        Let's make this Valentine's Day magical...<br>
+                        Lonavala is waiting for us! 🏔️💕
+                    </div>
+                    
+                    <div class="button-zone" id="buttonZone">
+                        <button class="yes-btn" onclick="celebrate()">YES! 💖</button>
+                        <button class="maybe-btn" id="maybeButton">Maybe...</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 3: Beautiful Success -->
+        <div class="scene" id="scene3">
+            <div class="success-wrapper">
+                <div class="celebration-title">YES! 💕</div>
+                
+                <div class="celebration-container">
+                    <!-- Corner hearts -->
+                    <div class="corner-heart top-left">💖</div>
+                    <div class="corner-heart top-right">💕</div>
+                    <div class="corner-heart bottom-left">💝</div>
+                    <div class="corner-heart bottom-right">💗</div>
+
+                    <!-- Floating hearts -->
+                    <div class="float-heart" style="top: 15%; left: 15%; animation-delay: 0s;">✨</div>
+                    <div class="float-heart" style="top: 20%; right: 12%; animation-delay: 1s;">💫</div>
+                    <div class="float-heart" style="bottom: 18%; left: 10%; animation-delay: 2s;">⭐</div>
+                    <div class="float-heart" style="bottom: 22%; right: 15%; animation-delay: 1.5s;">🌟</div>
+
+                    <div class="celebration-characters">
+                        <!-- Left character (Boy) -->
+                        <div class="side-character">
+                            <div class="celebrate-head">
+                                <div class="celebrate-eyes">
+                                    <div class="celebrate-eye-happy"></div>
+                                    <div class="celebrate-eye-happy"></div>
+                                </div>
+                                <div class="celebrate-mouth"></div>
+                                <div class="celebrate-blush left"></div>
+                                <div class="celebrate-blush right"></div>
+                            </div>
+                            <div class="celebrate-body"></div>
+                        </div>
+
+                        <!-- Center content -->
+                        <div class="center-content">
+                            <!-- Photo frame -->
+                            <div class="photo-frame">
+                                <!-- 
+                                ⭐ ADD YOUR PHOTO HERE ⭐
+                                Replace the src="" with your image URL from GitHub
+                                Example: If your photo is in the same folder, use: src="your-photo.jpg"
+                                Or use full URL: src="https://username.github.io/repo-name/your-photo.jpg"
+                                -->
+                                <img id="couplePhoto" src="photo.HEIC" alt="Our Photo" style="display: none;" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                                <div class="photo-placeholder">
+                                    <div class="photo-placeholder-icon">📷</div>
+                                    <div class="photo-placeholder-text">Your beautiful memory will appear here</div>
+                                </div>
+                            </div>
+
+                            <!-- Love message -->
+                            <div class="love-message">
+                                You've made me the <span class="highlight">happiest person</span> in the world! 💘<br>
+                                I can't wait to spend Valentine's Day with you!<br><br>
+                                You are my greatest adventure, my safest place,<br>
+                                and my <span class="highlight">forever love.</span> 💖
+                            </div>
+                        </div>
+
+                        <!-- Right character (Girl) -->
+                        <div class="side-character">
+                            <div class="celebrate-head">
+                                <div class="celebrate-eyes">
+                                    <div class="celebrate-eye-happy"></div>
+                                    <div class="celebrate-eye-happy"></div>
+                                </div>
+                                <div class="celebrate-mouth"></div>
+                                <div class="celebrate-blush left"></div>
+                                <div class="celebrate-blush right"></div>
+                            </div>
+                            <div class="celebrate-body"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsBg');
+            const hearts = ['💕', '💖', '💗', '💝', '💘'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.fontSize = (Math.random() * 30 + 25) + 'px';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.animationDuration = (Math.random() * 10 + 12) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+        function showLetter() {
+            document.getElementById('scene1').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('scene2').classList.add('active');
+            }, 100);
+            sparkEffect();
+        }
+
+        // IMPROVED: Maybe button with better mobile support
+        const maybeButton = document.getElementById('maybeButton');
+        const buttonZone = document.getElementById('buttonZone');
+        const yesBtn = document.querySelector('.yes-btn');
+        
+        let attemptCount = 0;
+        let isMoving = false;
+        const funnyMessages = [
+            "Wait... 🥺",
+            "Think about it!",
+            "Lonavala awaits! 🏔️",
+            "Pretty please? 💕",
+            "Come on! 😊",
+            "You know you want to!",
+            "I love you! 💖",
+            "Just say YES! 🥹"
+        ];
+
+        // Set initial position
+        function setInitialMaybePosition() {
+            maybeButton.style.bottom = '30px';
+            maybeButton.style.left = '50%';
+            maybeButton.style.transform = 'translateX(-50%)';
+            maybeButton.style.top = 'auto';
+        }
+
+        setTimeout(setInitialMaybePosition, 100);
+
+        // Safe zones - corners far from center YES button
+        const safeZones = [
+            { x: 15, y: 15 },      // top-left
+            { x: 75, y: 15 },      // top-right  
+            { x: 15, y: 75 },      // bottom-left
+            { x: 75, y: 75 }       // bottom-right
+        ];
+
+        function moveMaybeButton(e) {
+            if (isMoving) return;
+            isMoving = true;
+            
+            e.preventDefault();
+            
+            const zone = buttonZone.getBoundingClientRect();
+            const yesRect = yesBtn.getBoundingClientRect();
+            
+            // Calculate YES button center position in percentage
+            const yesCenterX = ((yesRect.left + yesRect.right) / 2 - zone.left) / zone.width * 100;
+            const yesCenterY = ((yesRect.top + yesRect.bottom) / 2 - zone.top) / zone.height * 100;
+            
+            // Find the safe zone furthest from YES button
+            let bestZone = safeZones[0];
+            let maxDistance = 0;
+            
+            safeZones.forEach(sz => {
+                const dist = Math.sqrt(
+                    Math.pow(sz.x - yesCenterX, 2) + 
+                    Math.pow(sz.y - yesCenterY, 2)
+                );
+                if (dist > maxDistance) {
+                    maxDistance = dist;
+                    bestZone = sz;
+                }
+            });
+            
+            // Add some randomness within the safe zone
+            const randomX = bestZone.x + (Math.random() * 10 - 5);
+            const randomY = bestZone.y + (Math.random() * 10 - 5);
+            
+            // Apply position with smooth transition
+            maybeButton.style.left = randomX + '%';
+            maybeButton.style.top = randomY + '%';
+            maybeButton.style.transform = 'translate(-50%, -50%)';
+            maybeButton.style.bottom = 'auto';
+            maybeButton.textContent = funnyMessages[attemptCount % funnyMessages.length];
+            
+            attemptCount++;
+            
+            // Grow YES button progressively
+            const scale = 1 + (attemptCount * 0.05);
+            yesBtn.style.transform = `scale(${Math.min(scale, 1.3)})`;
+            
+            // Reset moving flag after transition
+            setTimeout(() => {
+                isMoving = false;
+            }, 300);
+            
+            // Auto-celebrate after many attempts
+            if (attemptCount > 15) {
+                celebrate();
+            }
+        }
+
+        // Handle both mouse and touch events
+        maybeButton.addEventListener('mouseenter', moveMaybeButton);
+        maybeButton.addEventListener('touchstart', moveMaybeButton, { passive: false });
+
+        // Prevent default click to avoid accidental selection
+        maybeButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (attemptCount > 10) {
+                celebrate();
+            }
+        });
+
+        function celebrate() {
+            document.getElementById('scene2').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('scene3').classList.add('active');
+                confettiExplosion();
+            }, 100);
+        }
+
+        function sparkEffect() {
+            const sparkEmojis = ['✨', '💖', '💕', '⭐', '🌟', '💫'];
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const spark = document.createElement('div');
+                    spark.textContent = sparkEmojis[Math.floor(Math.random() * sparkEmojis.length)];
+                    spark.style.position = 'fixed';
+                    spark.style.left = Math.random() * window.innerWidth + 'px';
+                    spark.style.top = Math.random() * window.innerHeight + 'px';
+                    spark.style.fontSize = (Math.random() * 30 + 25) + 'px';
+                    spark.style.pointerEvents = 'none';
+                    spark.style.zIndex = '9999';
+                    spark.className = 'confetti-piece';
+                    document.body.appendChild(spark);
+                    
+                    spark.animate([
+                        { transform: 'scale(0) rotate(0deg)', opacity: 1 },
+                        { transform: 'scale(1.5) translateY(-100px) rotate(180deg)', opacity: 0 }
+                    ], {
+                        duration: 2000,
+                        easing: 'ease-out'
+                    });
+                    
+                    setTimeout(() => spark.remove(), 2000);
+                }, i * 50);
+            }
+        }
+
+        function confettiExplosion() {
+            const confettiEmojis = ['🎉', '💖', '✨', '💕', '🎊', '💝', '🥳', '🌟', '💐', '🎈', '🎁', '💫', '⭐'];
+            
+            // Multiple waves
+            for (let wave = 0; wave < 3; wave++) {
+                setTimeout(() => {
+                    for (let i = 0; i < 80; i++) {
+                        setTimeout(() => {
+                            const conf = document.createElement('div');
+                            conf.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                            conf.style.position = 'fixed';
+                            conf.style.left = Math.random() * window.innerWidth + 'px';
+                            conf.style.top = '-60px';
+                            conf.style.fontSize = (Math.random() * 45 + 30) + 'px';
+                            conf.style.pointerEvents = 'none';
+                            conf.style.zIndex = '9999';
+                            conf.className = 'confetti-piece';
+                            document.body.appendChild(conf);
+                            
+                            const randomX = (Math.random() - 0.5) * 200;
+                            
+                            conf.animate([
+                                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                                { transform: `translateY(${window.innerHeight + 100}px) translateX(${randomX}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                            ], {
+                                duration: Math.random() * 2000 + 3000,
+                                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                            });
+                            
+                            setTimeout(() => conf.remove(), 6000);
+                        }, i * 20);
+                    }
+                }, wave * 700);
+            }
+        }
+    </script>
+</body>
+</html>
